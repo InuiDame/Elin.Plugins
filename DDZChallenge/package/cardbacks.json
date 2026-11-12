@@ -1,0 +1,9 @@
+{
+  "backs": [
+    { "file": "back_01", "name": "经典蓝" },
+    { "file": "back_02", "name": "绯红金" },
+    { "file": "back_03", "name": "森野绿" },
+    { "file": "back_04", "name": "秘术紫" },
+    { "file": "back_05", "name": "羊皮纸" }
+  ]
+}

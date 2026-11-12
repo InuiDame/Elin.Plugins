@@ -1,0 +1,45 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>net472</TargetFramework>
+        <Platforms>AnyCPU</Platforms>
+        <LangVersion>preview</LangVersion>
+        <Nullable>disable</Nullable>
+        <RootNamespace>DDZChallenge</RootNamespace>
+        <AssemblyName>DDZChallenge</AssemblyName>
+        <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+        <OutputPath>$(ElinGamePath)\Package\Mod_$(AssemblyName)\</OutputPath>
+        <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+        <DisableImplicitFrameworkReferences>true</DisableImplicitFrameworkReferences>
+        <DisableImplicitNuGetFallbackFolder>true</DisableImplicitNuGetFallbackFolder>
+    </PropertyGroup>
+
+    <!-- 共享引用（Elin.dll / 0Harmony / BepInEx / UnityEngine / Reflex 等）由 Directory.Build.props 统一注入 -->
+
+    <ItemGroup>
+      <Compile Remove="package\**" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <EmbeddedResource Remove="package\**" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <None Remove="package\**" />
+      <None Remove="Directory.Build.props" />
+      <None Remove="LICENSE" />
+      <None Remove="README.md" />
+    </ItemGroup>
+
+    <!-- 构建后将 package/ 下的资源（package.xml 等）复制到 Mod 输出目录 -->
+    <Target Name="CopyAssets" AfterTargets="AfterBuild">
+        <ItemGroup>
+            <Assets Include="package\**\*.*" />
+        </ItemGroup>
+        <Copy
+                SourceFiles="@(Assets)"
+                DestinationFiles="@(Assets->'$(OutDir)%(RecursiveDir)%(Filename)%(Extension)')"
+                SkipUnchangedFiles="true"
+        />
+    </Target>
+</Project>

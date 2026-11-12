@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Meta>
+  <title>斗地主挑战 (DDZ Challenge)</title>
+  <id>DDZChallenge</id>
+  <author>inui</author>
+  <loadPriority>100</loadPriority>
+  <version>1.0.0</version>
+  <description>
+
+  一个以「斗地主」为核心的战斗技能 Mod。
+
+  【技能说明】
+  右键任意敌对角色（敌人 / 其他角色），在其交互菜单中会出现「斗地主挑战」按钮。
+  点击后，你（玩家）、目标对手、以及一名随机队友将开始一场三人斗地主：
+    - 若你已有 PC 阵营队友，则随机选取一位作为队友；
+    - 若没有队友，则抓取地图上的一名路人；
+    - 若地图上也没有合适的路人，则临时生成一名角色参与对局（对局结束后自动清理）。
+
+  地主身份随机分配。无论敌人在这局中是地主还是农民，只要你所在的一方获胜，
+  就会按照以下规则削减对手（右键目标）的状态：
+    - 若对手拥有「金属(Metal)」特性(feat) → 直接视为击杀；
+    - 否则若对手拥有 Boss 标签(bosstag) → 当前血量减半（至少保留 1 点）；
+    - 否则 → 对手血量降至 1 滴血。
+
+  【其他入口】
+    - 控制台命令：选中目标后输入  ddz challenge  发起挑战； ddz status  查看对局状态。
+    - 快捷键：默认 F8（可在 BepInEx 配置中修改），对准目标角色按下即发起挑战。
+
+  【多阶段组织 / 派发 / 对抗审核】
+  本项目严格遵循「调研 → 组织派发 → 对抗审核」三阶段流程开发，详见仓库 README.md。
+  </description>
+  <tags>skill,minigame,ddz,doudizhu,combat,pvp,challenge</tags>
+</Meta>
