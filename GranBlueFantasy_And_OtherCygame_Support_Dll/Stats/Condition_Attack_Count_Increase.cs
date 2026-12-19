@@ -7,6 +7,7 @@ using System.Reflection.Emit;
 using BepInEx;
 using BepInEx.Configuration;
 using Condition_SK2559;
+using GBF.Condition_GBF_Onryo;
 using GBF.Modinfo;
 using HarmonyLib;
 using UnityEngine;
@@ -54,6 +55,7 @@ static class MeleeAttackPatches
 
             var c1 = cc.GetCondition<ConGBFStat6156>();
             var c2 = cc.GetCondition<ConSK2559>();
+            var c3 = cc.GetCondition<ConGBFOnryo>();
 
             int extraAttacks = 0;
 
@@ -62,6 +64,10 @@ static class MeleeAttackPatches
 
             if (c2 != null)
                 extraAttacks += c2.GetExtraAttacks();
+
+            // 怨鬼：攻击时追加 3 段攻击
+            if (c3 != null)
+                extraAttacks += c3.ExtraAttacks;
 
             if (extraAttacks > 0)
             {
@@ -138,6 +144,7 @@ static class AttackProcessPerformPatches
 
             var c1 = __instance.CC.GetCondition<ConGBFStat6156>();
             var c2 = __instance.CC.GetCondition<ConSK2559>();
+            var c3 = __instance.CC.GetCondition<ConGBFOnryo>();
 
             int extraAttacks = 0;
 
@@ -146,6 +153,10 @@ static class AttackProcessPerformPatches
 
             if (c2 != null)
                 extraAttacks += c2.GetExtraAttacks();
+
+            // 怨鬼：远程攻击同样追加 3 段
+            if (c3 != null)
+                extraAttacks += c3.ExtraAttacks;
 
             if (extraAttacks > 0 && __instance.IsRanged)
             {
@@ -279,6 +290,7 @@ static IEnumerable<CodeInstruction> UseAbilityTranspiler(IEnumerable<CodeInstruc
             {
                 var c1 = cc?.GetCondition<ConGBFStat6156>();
                 var c2 = cc?.GetCondition<ConSK2559>();
+                var c3 = cc?.GetCondition<ConGBFOnryo>();
 
                 int extra = 0;
 
@@ -287,6 +299,10 @@ static IEnumerable<CodeInstruction> UseAbilityTranspiler(IEnumerable<CodeInstruc
 
                 if (c2 != null)
                     extra += c2.GetExtraAttacks();
+
+                // 怨鬼：法术攻击同样追加 3 段
+                if (c3 != null)
+                    extra += c3.ExtraAttacks;
 
                 return extra > 0 ? extra + 1 : 1;
             }

@@ -28,6 +28,46 @@ public class TraitCagliostroChara : TraitChara
     // 补货天数 / 再補充日数 / Restock days
     public override int RestockDay => 14;  // 14天补货 / 14日ごとに補充 / Restock every 14 days
 
+    // 每完成一轮炼金修行，商店追加新的可售卖物品
+    // 錬金修行を1ラウンド終えるごとに新しい商品が追加される
+    // Each completed alchemy round unlocks additional shop stock
+    void _OnBarter()
+    {
+        var container = owner.things.Find("chest_merchant");
+        if (container == null)
+            return;
+
+        var flags = EClass.player.dialogFlags;
+        if (flags.TryGetValue("AlchemyShop1", 0) >= 1)
+        {
+            AddStock(container, "sulfur", 5);
+            AddStock(container, "resin", 5);
+            AddStock(container, "mushroom", 5);
+        }
+        if (flags.TryGetValue("AlchemyShop2", 0) >= 1)
+        {
+            AddStock(container, "crystal", 3);
+            AddStock(container, "gem", 3);
+            AddStock(container, "honey", 3);
+        }
+        if (flags.TryGetValue("AlchemyShop3", 0) >= 1)
+        {
+            AddStock(container, "rune", 3);
+            AddStock(container, "GBF_AL_PeaShooter", 1);
+            AddStock(container, "GBFchest_Gold", 1);
+        }
+    }
+
+    private static void AddStock(Thing container, string id, int num)
+    {
+        Thing item = ThingGen.Create(id, -1, -1);
+        if (item == null)
+            return;
+        item.SetNum(num);
+        item.c_IDTState = 0;
+        container.AddThing(item);
+    }
+
     // 检查物品是否可以复制 / アイテムがコピー可能かチェック / Check if item can be copied
     public override bool CanCopy(Thing t)
     {
